@@ -1,101 +1,117 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <section className="py-10 sm:py-16">
+      <div className="grid gap-10 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-center">
+        <div className="space-y-6">
+          <p className="inline-flex rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-rose-500 shadow-sm ring-1 ring-rose-100">
+            A gentle ritual for the two of you
+          </p>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-slate-900">
+            One meaningful question
+            <span className="block text-rose-500">every day, just for you two.</span>
+          </h1>
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl">
+            Between Us creates a private daily pause for you and your partner to
+            slow down, share, and really hear each other. Answer one question a
+            day, together. See how your story unfolds over time.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            <a
+              href="/auth"
+              className="inline-flex items-center justify-center rounded-full bg-slate-900 text-white px-6 py-2.5 text-sm font-medium shadow-md hover:bg-slate-800"
+            >
+              Start your first question
+            </a>
+            <a
+              href="#how-it-works"
+              className="inline-flex items-center justify-center rounded-full bg-white/80 text-slate-800 px-6 py-2.5 text-sm font-medium shadow-sm ring-1 ring-slate-200 hover:bg-white"
+            >
+              See how it works
+            </a>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-4 text-xs text-slate-600 pt-4">
+            <div>
+              <p className="font-medium text-slate-800">Daily questions</p>
+              <p>Thoughtful prompts to spark honest conversations.</p>
+            </div>
+            <div>
+              <p className="font-medium text-slate-800">Shared timeline</p>
+              <p>Watch your relationship story unfold day by day.</p>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        <div className="space-y-4">
+          <div className="rounded-3xl bg-white/80 p-5 sm:p-6 shadow-xl shadow-rose-100 border border-rose-50">
+            <p className="text-xs font-semibold text-rose-400 mb-1">
+              Today&apos;s question
+            </p>
+            <p className="text-sm sm:text-base text-slate-900 mb-4">
+              “What&apos;s one small moment from this week with me that you&apos;re
+              grateful for?”
+            </p>
+            <div className="space-y-3">
+              <div className="rounded-2xl bg-rose-50 px-3 py-2 text-xs text-slate-700">
+                Your answer is private until you both respond.
+              </div>
+              <div className="flex items-center justify-between text-[11px] text-slate-500">
+                <span>Answers unlock together</span>
+                <span>Streak · 5 days</span>
+              </div>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3 text-xs text-slate-700">
+            <div className="rounded-2xl bg-white/80 p-3 border border-slate-100 shadow-sm">
+              <p className="font-medium text-slate-900 mb-1">Relationship timeline</p>
+              <p>Look back on months of daily reflections, side by side.</p>
+            </div>
+            <div className="rounded-2xl bg-white/80 p-3 border border-slate-100 shadow-sm">
+              <p className="font-medium text-slate-900 mb-1">Gentle insights</p>
+              <p>Premium weekly summaries of what you&apos;re both sharing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section
+        id="how-it-works"
+        className="mt-12 sm:mt-16 border-t border-slate-200/70 pt-8 sm:pt-10 space-y-6"
+      >
+        <h2 className="text-lg sm:text-xl font-semibold text-slate-900">
+          How Between Us works
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-3 text-sm text-slate-700">
+          <div className="rounded-2xl bg-white/80 p-4 border border-slate-100 shadow-sm">
+            <p className="text-xs font-semibold text-rose-400 mb-1">1 · Create</p>
+            <p className="font-medium text-slate-900 mb-1">
+              Sign up and invite your partner
+            </p>
+            <p>
+              Use a simple link to bring them in. Once you&apos;re paired, your
+              space is just for the two of you.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-white/80 p-4 border border-slate-100 shadow-sm">
+            <p className="text-xs font-semibold text-rose-400 mb-1">2 · Answer</p>
+            <p className="font-medium text-slate-900 mb-1">
+              One shared question each day
+            </p>
+            <p>
+              You both answer in your own words. Answers stay hidden until
+              you&apos;re both done.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-white/80 p-4 border border-slate-100 shadow-sm">
+            <p className="text-xs font-semibold text-rose-400 mb-1">3 · Grow</p>
+            <p className="font-medium text-slate-900 mb-1">
+              See your story and insights
+            </p>
+            <p>
+              Revisit your timeline, celebrate your streaks, and (with Premium)
+              get gentle weekly reflections.
+            </p>
+          </div>
+        </div>
+      </section>
+    </section>
   );
 }

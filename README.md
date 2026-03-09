@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Between Us – One question a day
 
-## Getting Started
+Between Us is a simple, warm SaaS web app to help couples strengthen their
+relationship by answering one meaningful question every day.
 
-First, run the development server:
+### Tech stack
+
+- **Next.js App Router** (TypeScript, Tailwind CSS)
+- **Supabase** for authentication and database
+- **Stripe** for subscription payments
+- **OpenAI API** for weekly relationship insights
+
+### Core features
+
+- **Email-based login** using Supabase magic links
+- **Invite partner via link** and pair accounts
+- **Daily shared question** that both partners answer
+- **Answers reveal together** only after both submit
+- **Relationship timeline** of past questions and answers
+- **Streak counter** for consecutive days answered
+- **Premium**: weekly AI insights + PDF timeline export
+
+### Database schema (Supabase)
+
+Create these tables in Supabase:
+
+- **users**
+  - `id` (UUID, primary key, matches auth user id)
+  - `email` (text, unique)
+  - `partner_id` (UUID, nullable, references `users.id`)
+- **questions**
+  - `id` (UUID, primary key)
+  - `text` (text)
+  - `date` (date, unique per day)
+- **answers**
+  - `id` (UUID, primary key)
+  - `user_id` (UUID, references `users.id`)
+  - `question_id` (UUID, references `questions.id`)
+  - `text` (text)
+  - `created_at` (timestamp with time zone, default `now()`)
+
+You can manage these via the Supabase SQL editor or migration files.
+
+### Environment variables
+
+Copy `.env.example` to `.env.local` and fill in your own values:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Required keys:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `STRIPE_PUBLIC_KEY`
+- `STRIPE_SECRET_KEY`
+- `STRIPE_WEBHOOK_SECRET`
+- `STRIPE_PRICE_ID_PREMIUM`
+- `OPENAI_API_KEY`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Running locally
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Then open `http://localhost:3000` in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Deploying to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push this project to a Git repository (GitHub, GitLab, etc.).
+2. Create a new project in Vercel and import the repository.
+3. In Vercel project settings, add the environment variables listed above.
+4. Connect your Supabase project and Stripe webhook URL to the deployed app.
 
-## Deploy on Vercel
+Vercel will build and deploy automatically. The app is designed to work with
+the default Vercel Next.js settings.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
